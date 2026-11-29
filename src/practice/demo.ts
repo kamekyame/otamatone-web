@@ -152,3 +152,77 @@ export function makeTwinkleStarDemo() {
   </part>
 </score-partwise>`;
 }
+
+export function makeFrogRoundDemo() {
+  const melody = [
+    'CD',
+    'EF',
+    'ED',
+    'C-',
+    'EF',
+    'GA',
+    'GF',
+    'E-',
+    'C-',
+    'C-',
+    'C-',
+    'C-',
+    'CCDD',
+    'EEFF',
+    'ED',
+    'C-',
+  ];
+  const delay = 2;
+  const parts = [0, 1, 2].map((index) => ({
+    id: `P${index + 1}`,
+    name: `第${index + 1}パート`,
+    start: index * delay,
+  }));
+  const measureCount = melody.length + (parts.length - 1) * delay;
+  const measureRest =
+    '<note><rest measure="yes"/><duration>4</duration></note>';
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+  <work><work-title>かえるのうた（輪唱）</work-title></work>
+  <identification><creator type="composer">ドイツ民謡（伝承曲）</creator></identification>
+  <part-list>
+    ${parts.map(({ id, name }) => `<score-part id="${id}"><part-name>${name}</part-name></score-part>`).join('')}
+  </part-list>
+  ${parts
+    .map(
+      ({ id, start }) => `<part id="${id}">
+    ${Array.from({ length: measureCount }, (_, index) => {
+      const bar = melody[index - start];
+      const duration = bar?.length === 4 ? 1 : 2;
+      const type = duration === 1 ? 'eighth' : 'quarter';
+      return `<measure number="${index + 1}">
+      ${
+        index === 0
+          ? `<attributes><divisions>2</divisions><key><fifths>0</fifths><mode>major</mode></key>
+      <time><beats>2</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>`
+          : ''
+      }
+      ${
+        index === 0 && start === 0
+          ? `<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit>
+      <per-minute>90</per-minute></metronome></direction-type><sound tempo="90"/></direction>`
+          : ''
+      }
+      ${
+        bar
+          ? Array.from(bar, (step) => {
+              const pitch =
+                step === '-'
+                  ? '<rest/>'
+                  : `<pitch><step>${step}</step><octave>4</octave></pitch>`;
+              return `<note>${pitch}<duration>${duration}</duration><type>${type}</type></note>`;
+            }).join('')
+          : measureRest
+      }
+    </measure>`;
+    }).join('')}
+  </part>`,
+    )
+    .join('')}
+</score-partwise>`;
+}

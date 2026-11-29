@@ -150,6 +150,7 @@ export class ScorePanel extends LitElement {
                     </option>`,
                 )}
                 <option value="twinkle">きらきら星</option>
+                <option value="frog-round">かえるのうた（輪唱）</option>
               </select>
             </label>
             <label id="part-control" ?hidden=${!showParts}>
