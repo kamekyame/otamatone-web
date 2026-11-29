@@ -1,7 +1,12 @@
 import type { LitElement } from 'lit';
 import type { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import miniOtamaUrl from '../assets/mini-otama.svg?no-inline';
-import { makeScaleDemo, makeTwinkleStarDemo, scaleKeys } from './demo';
+import {
+  makeFrogRoundDemo,
+  makeScaleDemo,
+  makeTwinkleStarDemo,
+  scaleKeys,
+} from './demo';
 import {
   centsFrom,
   initialPitchRangeStart,
@@ -984,6 +989,10 @@ export function createPracticeSession(host: LitElement) {
     if (sample === 'twinkle') {
       view.sampleId = 'twinkle';
       return load(async () => makeTwinkleStarDemo(), true);
+    }
+    if (sample === 'frog-round') {
+      view.sampleId = 'frog-round';
+      return load(async () => makeFrogRoundDemo(), true);
     }
     const index =
       typeof sample === 'number'
